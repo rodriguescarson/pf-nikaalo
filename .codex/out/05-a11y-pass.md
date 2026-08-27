@@ -1,0 +1,9 @@
+- [Sahayak.tsx](/Users/carson/Projects/pf-nikaalo/src/components/Sahayak.tsx): added modal focus trap, Escape close, and opener-focus restoration.
+- [AgentRun.tsx](/Users/carson/Projects/pf-nikaalo/src/app/(journey)/check/AgentRun.tsx): persistent polite live region now announces results and risk.
+- [LoginForm.tsx](/Users/carson/Projects/pf-nikaalo/src/app/login/LoginForm.tsx) and [ReviewForm.tsx](/Users/carson/Projects/pf-nikaalo/src/app/(journey)/claim/review/ReviewForm.tsx): linked and announced OTP errors; invalid inputs are marked.
+- [Stepper.tsx](/Users/carson/Projects/pf-nikaalo/src/components/Stepper.tsx): added textual progress value.
+- [page.tsx](/Users/carson/Projects/pf-nikaalo/src/app/page.tsx), [ClaimsList.tsx](/Users/carson/Projects/pf-nikaalo/src/app/(journey)/claims/ClaimsList.tsx), [claim/page.tsx](/Users/carson/Projects/pf-nikaalo/src/app/(journey)/claim/page.tsx), and [how-it-works/page.tsx](/Users/carson/Projects/pf-nikaalo/src/app/how-it-works/page.tsx): converted ledger collections to semantic lists.
+- [PassbookList.tsx](/Users/carson/Projects/pf-nikaalo/src/app/(journey)/passbook/PassbookList.tsx): added table/row/cell semantics.
+- [Timeline.tsx](/Users/carson/Projects/pf-nikaalo/src/components/Timeline.tsx): explicitly hid decorative inline SVG.
+- Existing icon naming, language `lang`, tap targets, segmented controls, and passbook live status were already correct.
+- Verified: `pnpm typecheck` passes.

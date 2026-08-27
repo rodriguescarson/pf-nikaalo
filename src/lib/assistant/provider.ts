@@ -94,11 +94,12 @@ export function scriptedAnswer(query: string, ctx: AssistantContext): AssistantA
 }
 
 /**
- * Optional provider: an OpenAI model answering ONLY from the computed facts (no free knowledge), enabled when
- * OPENAI_API_KEY is set. Falls back to the scripted answer on any failure, so the app never depends on it.
+ * Optional provider: an OpenAI model (served via OpenRouter) answering ONLY from the computed facts (no free
+ * knowledge), enabled when OPENROUTER_API_KEY (or OPENAI_API_KEY) is set. Falls back to the scripted answer on
+ * any failure, so the app never depends on it.
  */
 export async function openaiAnswer(query: string, ctx: AssistantContext): Promise<AssistantAnswer | null> {
-  const key = process.env.OPENAI_API_KEY;
+  const key = process.env.OPENROUTER_API_KEY ?? process.env.OPENAI_API_KEY;
   if (!key) return null;
   const facts = computeFacts(ctx);
   const t = (k: string) => translate(ctx.lang, k);
@@ -115,21 +116,26 @@ export async function openaiAnswer(query: string, ctx: AssistantContext): Promis
     timeline: t(facts.preflight.checks.every((c) => c.status === "pass") ? "assistant.answers.timeline_fast" : "assistant.answers.timeline_standard"),
   };
   try {
-    const r = await fetch("https://api.openai.com/v1/responses", {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
-      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/json", "x-title": "PF Nikaalo" },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL ?? "gpt-5-mini",
-        max_output_tokens: 220,
-        instructions:
-          "You are Sahayak, a plain-spoken assistant inside PF Nikaalo, an independent (non-government) prototype for EPFO withdrawal claims. Answer ONLY from the FACTS JSON; if the facts do not cover the question say you cannot answer that here and point to the checks screen. Reply in the language named in facts.language, in at most 3 short sentences, no exclamation marks, no legal advice, never invent numbers. Rupee amounts must come from the facts.",
-        input: `FACTS: ${JSON.stringify(digest)}\n\nQUESTION: ${query}`,
+        model: process.env.OPENROUTER_MODEL ?? "openai/gpt-4o-mini",
+        max_tokens: 220,
+        messages: [
+          {
+            role: "system",
+            content:
+              "You are Sahayak, a plain-spoken assistant inside PF Nikaalo, an independent (non-government) prototype for EPFO withdrawal claims. Answer ONLY from the FACTS JSON; if the facts do not cover the question say you cannot answer that here and point to the checks screen. Reply in the language named in facts.language, in at most 3 short sentences, no exclamation marks, no legal advice, never invent numbers. Rupee amounts must come from the facts.",
+          },
+          { role: "user", content: `FACTS: ${JSON.stringify(digest)}\n\nQUESTION: ${query}` },
+        ],
       }),
       signal: AbortSignal.timeout(12_000),
     });
     if (!r.ok) return null;
-    const j = (await r.json()) as { output_text?: string; output?: { content?: { text?: string }[] }[] };
-    const text = j.output_text ?? j.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? "").join("") ?? "";
+    const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+    const text = j.choices?.[0]?.message?.content ?? "";
     if (!text.trim()) return null;
     return { text: text.trim(), provider: "openai", sources: ["facts:rules-engine"], intentId: detectIntent(query) ?? undefined };
   } catch {
