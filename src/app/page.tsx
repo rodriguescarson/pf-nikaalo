@@ -15,6 +15,8 @@ export default async function Landing() {
   const chips = translateList<string>(lang, "landing.hero.chips");
   const sources = translateList<string>(lang, "landing.hero.sources");
   const steps = translateList<{ title: string; body: string }>(lang, "landing.steps.items");
+  const beforeSteps = translateList<string>(lang, "landing.compare.beforeSteps");
+  const afterSteps = translateList<string>(lang, "landing.compare.afterSteps");
   const startHref = uan ? "/start" : "/login";
   const pillars: Pillar[] = [
     { key: "check", icon: "shield", tone: "bg-lime text-ink" },
@@ -126,6 +128,51 @@ export default async function Landing() {
             </ul>
           </div>
           <p className="mt-3 text-center text-2xs text-ink-3">{t("landing.hero.simNote")}</p>
+        </Reveal>
+      </section>
+
+      {/* The cost — before / after */}
+      <section className="mx-auto w-full max-w-[72rem] px-5 py-12 sm:py-16">
+        <Reveal>
+          <span className="rounded-full bg-green-deep text-white px-3.5 py-1.5 t-label">{t("landing.compare.kicker")}</span>
+          <h2 className="t-head text-[2rem] sm:text-[2.75rem] mt-6 max-w-[24ch] text-ink">
+            {t("landing.compare.title1")} <span className="accent">{t("landing.compare.accent")}</span>{t("landing.compare.title2")}
+          </h2>
+        </Reveal>
+        <div className="mt-9 grid gap-4 lg:grid-cols-2">
+          <Reveal as="div" className="sheet rounded-[1.5rem] border border-rule p-6 sm:p-8">
+            <div className="flex items-center gap-2 t-label text-ink-2">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ochre-fill text-ink"><Icon name="clock" size={16} /></span>
+              {t("landing.compare.beforeTitle")}
+            </div>
+            <ul className="mt-5 space-y-3">
+              {beforeSteps.map((step, i) => (
+                <li key={i} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true" />
+                  {step}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal as="div" delay={100} className="rounded-[1.5rem] bg-green p-6 sm:p-8 text-white">
+            <div className="flex items-center gap-2 t-label text-white/85">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15"><Icon name="check" size={16} strokeWidth={3} /></span>
+              {t("landing.compare.afterTitle")}
+            </div>
+            <ul className="mt-5 space-y-3">
+              {afterSteps.map((step, i) => (
+                <li key={i} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-white/90">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink"><Icon name="check" size={11} strokeWidth={3} /></span>
+                  {step}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+        <Reveal className="mt-4 sheet rounded-[1.5rem] border border-rule p-6 sm:px-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <span className="t-label text-ink">{t("landing.compare.savingsLabel")}</span>
+          <span className="text-[0.9375rem] leading-relaxed text-ink-2">{t("landing.compare.savingsCost")}</span>
+          <span className="sm:ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-lime px-4 py-2 t-label text-ink"><Icon name="check" size={14} strokeWidth={3} /> {t("landing.compare.savingsGain")}</span>
         </Reveal>
       </section>
 
