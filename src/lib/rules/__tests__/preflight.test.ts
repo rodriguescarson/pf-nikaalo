@@ -135,7 +135,7 @@ describe("runPreflight — rules", () => {
     expect(c.fix?.selfServe).toBe(false);
   });
 
-  it("overlapping employments fail SERVICE_OVERLAP with an employer fix", () => {
+  it("overlapping employments warn (not block) SERVICE_OVERLAP — EPFO 2026 circular no longer rejects", () => {
     const m = priya();
     m.employments.push({
       establishmentId: "X",
@@ -147,9 +147,8 @@ describe("runPreflight — rules", () => {
     });
     const p = runPreflight(m, "full_withdrawal", AS_OF);
     const c = p.checks.find((x) => x.id === "SERVICE_OVERLAP")!;
-    expect(c.status).toBe("fail");
-    expect(c.reasonCode).toBe("SERVICE_OVERLAP");
-    expect(c.fix?.actor).toBe("employer");
+    expect(c.status).toBe("warn");
+    expect(c.blocking).toBe(false);
   });
 
   it("EPS_ELIGIBLE warns (not blocks) with ≥ 10 years of service for pension withdrawal", () => {
