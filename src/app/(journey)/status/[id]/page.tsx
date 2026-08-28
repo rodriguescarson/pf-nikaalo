@@ -6,6 +6,7 @@ import { formatDate, formatINR, makeT } from "@/i18n";
 import { deriveStatus } from "@/lib/rules";
 import { loadMember } from "@/mock/store";
 import { findClaim } from "@/lib/claims";
+import { officerStatus } from "@/lib/supabase";
 import { Page, PageTitle, Sheet } from "@/components/Sheet";
 import { Stepper } from "@/components/Stepper";
 import { Icon } from "@/components/Icon";
@@ -32,6 +33,7 @@ export default async function StatusPage({ params }: PageProps<"/status/[id]">) 
   const offset = await getDemoOffsetDays();
   const today = todayISO(offset);
   const status = deriveStatus(claim, today);
+  const officer = await officerStatus(id);
   const t = makeT(lang);
   const net = claim.amount.total - claim.tds.amount;
   const rejected = status.current === "REJECTED";
@@ -51,6 +53,19 @@ export default async function StatusPage({ params }: PageProps<"/status/[id]">) 
     <Page>
       <Stepper current="status" lang={lang} />
       <PageTitle title={t("status.title", { id: claim.id })} sub={t("status.sub")} />
+
+      {officer && officer.status && officer.status !== "SUBMITTED" ? (
+        <Sheet className="mb-5 border-green/30 bg-tick-fill/50 p-4">
+          <div className="flex items-start gap-3">
+            <span className="mark mark-tick mt-0.5"><Icon name="check" size={18} strokeWidth={2.5} /></span>
+            <div>
+              <div className="t-label text-ink">{t("status.officerUpdate")}: {t(`status.${officer.status}.title`)}</div>
+              {officer.officer_note ? <p className="mt-1 text-sm text-ink-2">{officer.officer_note}</p> : null}
+              <p className="mt-1 text-2xs text-ink-3">{t("status.officerLive")}</p>
+            </div>
+          </div>
+        </Sheet>
+      ) : null}
 
       {/* KPI row */}
       <div className="-mt-1 mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">

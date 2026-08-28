@@ -532,7 +532,9 @@
   },
   "messagesSub": "Every SMS EPFO would have sent for this claim, in order.",
   "receiptSub": "What you filed, ready to save or print.",
-  "noMessages": "No messages yet."
+  "noMessages": "No messages yet.",
+  "officerUpdate": "Field office update",
+  "officerLive": "Live from the shared officer ledger."
  },
  "rejection": {
   "title": "What the rejection means",
@@ -876,6 +878,24 @@
     "title": "Honest by design",
     "body": "Every external service is simulated and clearly labelled, and the assistant answers only from your computed facts — it never invents a number."
    }
+  }
+ },
+ "officer": {
+  "title": "Field officer console",
+  "sub": "The shared claims ledger. Sign in as an officer to review and act on filed claims.",
+  "disabled": "The officer ledger is not configured in this build.",
+  "codeLabel": "Officer access code",
+  "codePlaceholder": "Enter code",
+  "badCode": "Wrong code.",
+  "enter": "Enter console",
+  "hint": "Demo access. This console reads the shared Supabase ledger; every record is simulated.",
+  "empty": "No claims filed yet. File one on the citizen side to see it appear here.",
+  "count": "{{n}} claim(s) in the ledger",
+  "action": {
+   "process": "Under process",
+   "approve": "Approve",
+   "settle": "Settle",
+   "reject": "Reject"
   }
  }
 }

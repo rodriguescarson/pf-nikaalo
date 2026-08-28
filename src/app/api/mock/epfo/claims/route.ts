@@ -3,6 +3,7 @@ import { deriveStatus, runPreflight, selectForms, serviceSummary } from "@/lib/r
 import { getDemoOffsetDays, todayISO } from "@/lib/session";
 import { simulated, sleep } from "@/lib/simulate";
 import { buildClaim, claimId, loadClaim, loadMember, saveClaim } from "@/mock/store";
+import { mirrorClaim } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 const provider = "EPFO claim intake";
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
   await saveClaim(stored);
   const claim = await buildClaim(stored);
   if (!claim) return simulated(provider, { error: "unknown_uan" }, { status: 404 });
+  await mirrorClaim({ id: stored.id, uan: stored.uan, member_name: member.name, forms: stored.forms, amount: claim.amount.total, submitted_at: stored.submittedAt, intent: stored.intent }); // shared officer ledger (best-effort)
   return simulated(provider, { claim, status: deriveStatus(claim, asOf) });
 }
 
