@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     }));
   const facts = { language: lang === "hi" ? "Hindi" : "English", member: { name: member.name }, openIssues, forms: sel.forms };
 
-  const key = process.env.OPENROUTER_API_KEY ?? process.env.OPENAI_API_KEY;
+  const key = process.env.OPENROUTER_API_KEY ?? process.env.OPENROUTER_KEY ?? process.env.OPENAI_API_KEY;
   if (!key) return NextResponse.json({ text: t("decode.noKey"), provider: "scripted" }, { headers: { "cache-control": "no-store" } });
 
   const system =

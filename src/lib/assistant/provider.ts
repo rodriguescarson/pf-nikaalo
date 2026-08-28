@@ -99,7 +99,7 @@ export function scriptedAnswer(query: string, ctx: AssistantContext): AssistantA
  * any failure, so the app never depends on it.
  */
 export async function openaiAnswer(query: string, ctx: AssistantContext): Promise<AssistantAnswer | null> {
-  const key = process.env.OPENROUTER_API_KEY ?? process.env.OPENAI_API_KEY;
+  const key = process.env.OPENROUTER_API_KEY ?? process.env.OPENROUTER_KEY ?? process.env.OPENAI_API_KEY;
   if (!key) return null;
   const facts = computeFacts(ctx);
   const t = (k: string) => translate(ctx.lang, k);
