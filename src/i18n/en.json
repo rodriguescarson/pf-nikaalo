@@ -923,5 +923,9 @@
   },
   "ready": "Ready to file",
   "blocked": "Blocked"
+ },
+ "journey": {
+  "signedInAs": "Signed in as",
+  "logout": "Log out"
  }
 }
