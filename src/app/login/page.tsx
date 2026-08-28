@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLang, getUan } from "@/lib/session";
 import { makeT } from "@/i18n";
@@ -15,6 +16,7 @@ export default async function LoginPage() {
   return (
     <Page>
       <PageTitle title={t("login.title")} sub={t("login.sub")} step={t("common.step", { n: 1, total: 6 })} />
+      <p className="mb-4 -mt-2 text-sm text-ink-2">{t("login.newHere")}{" "}<Link href="/welcome" className="text-ink underline">{t("login.newHereLink")}</Link></p>
       <LoginForm demos={demos} />
     </Page>
   );

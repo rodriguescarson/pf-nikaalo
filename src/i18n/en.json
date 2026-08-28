@@ -191,7 +191,9 @@
    "100000000003": "Employer never marked the date of exit.",
    "100000000004": "Bank account failed verification; one claim already rejected."
   },
-  "otpFrom": "Simulated: EPFO OTP"
+  "otpFrom": "Simulated: EPFO OTP",
+  "newHere": "New to PF withdrawal?",
+  "newHereLink": "See the 3-step intro"
  },
  "start": {
   "title": "What do you need?",
@@ -854,5 +856,26 @@
   "stop": "Stop",
   "listening": "Listening…",
   "language": "Voice language"
+ },
+ "welcome": {
+  "title": "Welcome to PF Nikaalo",
+  "sub": "Get your Provident Fund out without the guesswork. Here is how it works, in three steps.",
+  "cta": "Log in with a demo account",
+  "secondary": "What's real, what's simulated",
+  "honest": "PF Nikaalo is an independent prototype, not affiliated with EPFO or the Government of India. Every external service and record here is simulated.",
+  "steps": {
+   "check": {
+    "title": "We check before you file",
+    "body": "Thirteen checks against the same records EPFO uses. Anything that would bounce is caught and fixed first — so the one-in-three rejection does not become yours."
+   },
+   "plain": {
+    "title": "Plain words, your language, your voice",
+    "body": "No form numbers. Ask in your own Indian language, by text or voice, and get a clear answer grounded in your record."
+   },
+   "honest": {
+    "title": "Honest by design",
+    "body": "Every external service is simulated and clearly labelled, and the assistant answers only from your computed facts — it never invents a number."
+   }
+  }
  }
 }
