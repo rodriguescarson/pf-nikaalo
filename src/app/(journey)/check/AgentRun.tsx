@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { ActionBar, PrimaryButton } from "@/components/ActionBar";
 import { SimulatedTag } from "@/components/SimulatedTag";
 import { Sahayak } from "@/components/Sahayak";
+import { DecodePanel } from "@/components/DecodePanel";
 
 type ToolKey = "epfo" | "uidai" | "npci" | "employer" | "history";
 const TOOLS: { key: ToolKey; url: string; body?: object; method?: string; provider: string }[] = [
@@ -257,6 +258,8 @@ export function AgentRun({ uan, intent, memberName, latestEmployer }: { uan: str
       ) : null}
 
       <Sahayak uan={uan} intent={intent} lang={lang} />
+
+      <DecodePanel />
 
       <ActionBar note={preflight && allRevealed && !preflight.canSubmit ? t("check.cannotContinue") : undefined}>
         <PrimaryButton disabled={!preflight || !allRevealed || !preflight.canSubmit} onClick={() => router.push("/claim")}>

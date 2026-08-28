@@ -830,5 +830,22 @@
   "tipGap": "Ask the employer with the gap to correct your date of joining or exit before you file: overlaps and gaps hold claims.",
   "tipInterest": "Interest is credited once a year. Filing just after March captures the latest credit.",
   "tipStreak": "{n} months without a break is what a fast-track settlement looks like on paper."
+ },
+ "decode": {
+  "title": "Decode a rejection",
+  "intro": "Paste your EPFO rejection message, or add a screenshot of the error, and Sahayak tells you in plain words what it means and how to fix it.",
+  "placeholder": "Paste the rejection reason or error message here…",
+  "addImage": "Add a screenshot",
+  "imageAdded": "Screenshot added",
+  "remove": "Remove",
+  "button": "Decode it",
+  "working": "Reading…",
+  "privacy": "Do not paste your Aadhaar or PAN number. This is an independent prototype and the check is simulated.",
+  "empty": "Paste the message or add a screenshot first.",
+  "tooBig": "That image is too large. Use one under 4 MB.",
+  "noKey": "The AI decoder is not switched on in this demo. Run the 13 checks — they catch the same reasons and show you the fix.",
+  "fail": "Could not read that just now. Try again, or run the 13 checks to see your blockers and fixes.",
+  "aiTag": "Answered by AI",
+  "signIn": "Sign in with a demo account to use the decoder."
  }
 }
