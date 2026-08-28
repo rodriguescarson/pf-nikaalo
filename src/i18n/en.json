@@ -897,5 +897,31 @@
    "settle": "Settle",
    "reject": "Reject"
   }
+ },
+ "admin": {
+  "title": "Admin console",
+  "sub": "Every user and every claim across PF Nikaalo. Sign in to see and manage everything.",
+  "codeLabel": "Admin access code",
+  "codePlaceholder": "Enter admin code",
+  "badCode": "Wrong code.",
+  "enter": "Enter admin",
+  "hint": "Demo access. All users and records are simulated; claims come from the shared Supabase ledger.",
+  "stat": {
+   "users": "Users",
+   "claims": "Claims",
+   "settled": "Settled",
+   "pending": "In progress"
+  },
+  "usersTitle": "Users",
+  "claimsTitle": "Claims ledger",
+  "ledgerOff": "ledger not configured",
+  "col": {
+   "member": "Member",
+   "kyc": "KYC",
+   "service": "Service",
+   "readiness": "Readiness"
+  },
+  "ready": "Ready to file",
+  "blocked": "Blocked"
  }
 }
