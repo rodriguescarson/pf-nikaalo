@@ -20,10 +20,11 @@ export async function POST(req: Request) {
   const member = await loadMember(uan);
   if (!member) return NextResponse.json({ error: "unknown_uan" }, { status: 404 });
   const jar = await cookies();
+  const authed = Boolean(jar.get(COOKIE.uan)?.value); // live AI only when signed in
   const intent = (body.intent ?? (jar.get(COOKIE.intent)?.value as Intent | undefined) ?? "full_withdrawal") as Intent;
   const claim = await loadClaim();
   const asOf = todayISO(await getDemoOffsetDays());
   const lang = await getLang();
-  const a = await answer(query, { member, intent, asOf, lang, form121: Boolean(claim?.form121) });
+  const a = await answer(query, { member, intent, asOf, lang, form121: Boolean(claim?.form121) }, { allowModel: authed });
   return NextResponse.json(a, { headers: { "cache-control": "no-store" } });
 }

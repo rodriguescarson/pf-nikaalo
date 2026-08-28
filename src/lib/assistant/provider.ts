@@ -143,6 +143,13 @@ export async function openaiAnswer(query: string, ctx: AssistantContext): Promis
   }
 }
 
-export async function answer(query: string, ctx: AssistantContext): Promise<AssistantAnswer> {
+export async function answer(
+  query: string,
+  ctx: AssistantContext,
+  opts?: { allowModel?: boolean },
+): Promise<AssistantAnswer> {
+  // Cost gate: the live model runs only for a signed-in session. Anonymous callers get the
+  // grounded scripted answer, so a public URL can't drain OpenRouter credits.
+  if (opts?.allowModel === false) return scriptedAnswer(query, ctx);
   return (await openaiAnswer(query, ctx)) ?? scriptedAnswer(query, ctx);
 }
