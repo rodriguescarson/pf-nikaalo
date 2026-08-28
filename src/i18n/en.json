@@ -847,5 +847,11 @@
   "fail": "Could not read that just now. Try again, or run the 13 checks to see your blockers and fixes.",
   "aiTag": "Answered by AI",
   "signIn": "Sign in with a demo account to use the decoder."
+ },
+ "voice": {
+  "speak": "Speak",
+  "stop": "Stop",
+  "listening": "Listening…",
+  "language": "Voice language"
  }
 }

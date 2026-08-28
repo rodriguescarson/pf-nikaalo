@@ -259,7 +259,7 @@ export function AgentRun({ uan, intent, memberName, latestEmployer }: { uan: str
 
       <Sahayak uan={uan} intent={intent} lang={lang} />
 
-      <DecodePanel />
+      <DecodePanel defaultVoice={lang === "hi" ? "hi-IN" : "en-IN"} />
 
       <ActionBar note={preflight && allRevealed && !preflight.canSubmit ? t("check.cannotContinue") : undefined}>
         <PrimaryButton disabled={!preflight || !allRevealed || !preflight.canSubmit} onClick={() => router.push("/claim")}>

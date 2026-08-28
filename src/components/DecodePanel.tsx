@@ -4,11 +4,12 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { useT } from "@/i18n/useT";
 import { Icon } from "@/components/Icon";
 import { SimulatedTag } from "@/components/SimulatedTag";
+import { VoiceInput } from "@/components/VoiceInput";
 
 /** "Decode a rejection": the citizen pastes an EPFO rejection message or a screenshot of a portal
  * error; GPT-4o (via OpenRouter) explains it in their language and maps it to their own fix.
  * Signed-in only. Grounded + honest; falls back to a helpful message when the key is off. */
-export function DecodePanel() {
+export function DecodePanel({ defaultVoice = "hi-IN" }: { defaultVoice?: string }) {
   const t = useT();
   const [text, setText] = useState("");
   const [image, setImage] = useState<string | null>(null);
@@ -72,6 +73,8 @@ export function DecodePanel() {
         rows={3}
         className="mt-3 w-full resize-y rounded-[var(--radius-cloth)] border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-cloth"
       />
+
+      <div className="mt-2.5"><VoiceInput defaultLang={defaultVoice} onText={(v) => setText((prev) => (prev ? prev + " " : "") + v)} /></div>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         <button
