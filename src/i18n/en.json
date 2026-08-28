@@ -320,7 +320,7 @@
    "label": "Service dates consistent",
    "pass": "Your employment dates do not overlap.",
    "fail": "Two employers report overlapping dates. EPFO holds claims until an employer corrects it.",
-   "warn": "Employment dates need attention."
+   "warn": "Your service dates overlap by a little. Per EPFO's 2026 circular, overlapping dates no longer reject a claim, so this will not hold up your withdrawal."
   },
   "EPS_ELIGIBLE": {
    "label": "Pension part",
@@ -333,7 +333,8 @@
    "pass": "e-Nomination is filed.",
    "fail": "e-Nomination is missing.",
    "warn": "e-Nomination is not filed. Not needed for this claim, but it protects your family. Two minutes."
-  }
+  },
+  "raiseGrievance": "Raise a grievance (EPFiGMS)"
  },
  "fix": {
   "UPDATE_PROFILE": {
@@ -342,7 +343,7 @@
   },
   "MARK_EXIT": {
    "label": "Mark my own date of exit",
-   "steps": "On the member portal: Manage → Mark Exit → choose the employer → enter the last working day → verify with Aadhaar OTP. Allowed two months after your last contribution."
+   "steps": "On the member portal: Manage → Mark Exit → choose the employer → enter the last working day → verify with Aadhaar OTP. Allowed two months after your last contribution. If the employer must do it and does not respond, escalate on EPFiGMS (epfigms.gov.in) or the helpline 1800-118-005."
   },
   "RESEED_BANK": {
    "label": "Re-seed my bank account",
@@ -386,7 +387,7 @@
    "steps": "The bank bounced the credit. Confirm the account is active and in your name, re-seed it, and request re-authorisation."
   },
   "PENDING_WITH_EMPLOYER": {
-   "steps": "Your employer has to approve. Send them a reminder; if they do not act, EPFO's grievance portal can escalate."
+   "steps": "Your employer has to approve on the EPFO portal. Send a reminder; if they do not act or have shut down, raise a grievance on EPFiGMS (epfigms.gov.in) or call the EPFO helpline 1800-118-005 and ask for officer attestation."
   },
   "EPS_NOT_ELIGIBLE": {
    "steps": "Pension withdrawal needs at least six months of service. Below that, only the PF part is payable."

@@ -51,7 +51,7 @@ export function runPreflight(member: Member, intent: Intent, asOf: string): Pref
   const pending = member.priorClaims.some((claim) => claim.status === "pending");
   const settled19 = ["full_withdrawal", "both"].includes(intent) && member.priorClaims.some((claim) => claim.status === "settled" && claim.form === "FORM_19");
   checks.push(pending ? result("NO_DUPLICATE_CLAIM", "fail", true, "PENDING_WITH_EMPLOYER", fixFor("PENDING_WITH_EMPLOYER", member, asOf)) : settled19 ? result("NO_DUPLICATE_CLAIM", "fail", true, "CLAIM_ALREADY_SETTLED", fixFor("CLAIM_ALREADY_SETTLED", member, asOf)) : pass("NO_DUPLICATE_CLAIM"));
-  checks.push(hasOverlap(member) ? result("SERVICE_OVERLAP", "fail", true, "SERVICE_OVERLAP", fixFor("SERVICE_OVERLAP", member, asOf)) : pass("SERVICE_OVERLAP"));
+  checks.push(hasOverlap(member) ? result("SERVICE_OVERLAP", "warn", false) : pass("SERVICE_OVERLAP")); // EPFO 2026 circular: overlapping dates no longer reject a claim
   const pensionIntent = intent === "both" || intent === "pension_withdrawal";
   checks.push(!pensionIntent || (svc.totalMonths >= EPS_MIN_MONTHS && svc.totalMonths < 120) ? pass("EPS_ELIGIBLE") : result("EPS_ELIGIBLE", "warn", false, svc.totalMonths < EPS_MIN_MONTHS ? "EPS_NOT_ELIGIBLE" : undefined, svc.totalMonths < EPS_MIN_MONTHS ? fixFor("EPS_NOT_ELIGIBLE", member, asOf) : undefined));
   checks.push(member.eNomination ? pass("E_NOMINATION") : result("E_NOMINATION", "warn", false, undefined, simpleFix("member", true, [0, 0], "E_NOMINATION")));

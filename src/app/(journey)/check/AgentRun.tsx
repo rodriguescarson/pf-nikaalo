@@ -231,6 +231,16 @@ export function AgentRun({ uan, intent, memberName, latestEmployer }: { uan: str
                           {requested ? t("check.requested") : `${t("check.requestEmployer")} · ${latestEmployer}`}
                         </button>
                       ) : null}
+                      {c.fix.actor === "employer" ? (
+                        <a
+                          className="tap inline-flex items-center gap-2 px-2 text-sm underline text-ink-2"
+                          href="https://epfigms.gov.in/"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon name="building" size={14} /> {t("check.raiseGrievance")}
+                        </a>
+                      ) : null}
                       {c.fix.actor === "employer" && requested ? (
                         <a
                           className="tap inline-flex items-center gap-2 px-2 text-sm underline text-ink-2"
