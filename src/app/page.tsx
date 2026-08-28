@@ -69,26 +69,26 @@ export default async function Landing() {
           </div>
           <Image src="/img/hero.webp" alt="" width={1200} height={800} priority sizes="(min-width: 1024px) 34rem, 100vw" className="absolute inset-0 h-full w-full object-contain float-c mix-blend-multiply drop-shadow-[0_30px_40px_rgb(14_21_18_/_0.18)]" />
           {/* Claim card */}
-          <div className="absolute left-[2%] bottom-[2%] sm:bottom-auto sm:top-[54%] w-[62%] sm:w-[58%] card-green rounded-[1.25rem] p-4 shadow-cloth float-a">
+          <div className="absolute left-[2%] bottom-[2%] sm:bottom-auto sm:top-[54%] w-[50%] sm:w-[44%] card-green rounded-[1rem] p-3.5 shadow-cloth float-a">
             <div className="flex items-center justify-between">
               <span className="t-label text-white/85">{t("landing.hero.cardClaim")}</span>
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
                 <Icon name="check" size={14} strokeWidth={3} />
               </span>
             </div>
-            <div className="mt-3 t-num text-[1.5rem] tnum tracking-wide">PFN 2608 7469</div>
+            <div className="mt-2 t-num text-[1.15rem] tnum tracking-wide">PFN 2608 7469</div>
             <div className="mt-2 flex items-end justify-between text-white/85 text-xs">
               <span>Rahul Kumar Verma</span>
-              <span className="t-num text-base text-white">{formatINR(288_000, lang)}</span>
+              <span className="t-num text-sm text-white">{formatINR(288_000, lang)}</span>
             </div>
           </div>
           {/* Checks card */}
-          <div className="absolute right-[0%] top-[8%] w-[46%] glass rounded-[1.25rem] p-4 float-b hidden sm:block">
+          <div className="absolute right-[0%] top-[8%] w-[38%] glass rounded-[1rem] p-3.5 float-b hidden sm:block">
             <div className="flex items-center justify-between">
               <span className="t-label text-ink">{t("landing.hero.cardChecks")}</span>
               <span className="t-label text-green">{t("landing.hero.cardPassed")}</span>
             </div>
-            <div className="mt-3 flex items-end gap-1 h-12" aria-hidden="true">
+            <div className="mt-2.5 flex items-end gap-1 h-9" aria-hidden="true">
               {[5, 8, 6, 10, 7, 11, 9, 12, 8, 11, 10, 12, 12].map((h, i) => (
                 <span key={i} className={`flex-1 rounded-sm ${i === 2 ? "bg-pencil/70" : "bg-green/80"}`} style={{ height: `${h * 8}%` }} />
               ))}
@@ -101,12 +101,12 @@ export default async function Landing() {
             </div>
           </div>
           {/* Stat chip */}
-          <div className="absolute left-[2%] top-[2%] sm:left-auto sm:top-auto sm:right-[4%] sm:bottom-[4%] glass rounded-full pl-2 pr-4 py-2 flex items-center gap-2 float-c">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-lime text-ink">
+          <div className="absolute left-[2%] top-[2%] sm:left-auto sm:top-auto sm:right-[4%] sm:bottom-[4%] glass rounded-full pl-1.5 pr-3.5 py-1.5 flex items-center gap-2 float-c">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-lime text-ink">
               <Icon name="shield" size={18} />
             </span>
             <span className="leading-tight">
-              <span className="t-num text-lg text-ink block">1 in 3</span>
+              <span className="t-num text-base text-ink block">1 in 3</span>
               <span className="text-2xs text-ink-2">{t("landing.hero.statLabel")}</span>
             </span>
           </div>
